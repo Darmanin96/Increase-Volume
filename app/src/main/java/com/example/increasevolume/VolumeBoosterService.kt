@@ -24,8 +24,8 @@ class VolumeBoosterService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
-        // Notificación obligatoria para ForegroundService
-        startForeground(1, NotificationHelper.build(this))
+        val gain = intent?.getIntExtra(EXTRA_GAIN, 1000) ?: 1000
+        startForeground(NotificationHelper.NOTIFICATION_ID, NotificationHelper.build(this, gain))
 
         when (intent?.action) {
             ACTION_BOOST_ON -> {

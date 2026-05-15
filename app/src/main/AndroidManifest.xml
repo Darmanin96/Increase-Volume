@@ -9,7 +9,7 @@
     <application
         android:allowBackup="true"
         android:label="Volume Booster"
-        android:theme="@style/Theme.AppCompat.Light">
+        android:theme="@style/Theme.IncreaseVolume">
 
         <activity
             android:name=".MainActivity"

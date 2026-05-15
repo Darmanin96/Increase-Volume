@@ -1,44 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="32dp">
+    android:padding="32dp"
+    android:background="#F5F5F5">
 
     <TextView
-        android:text="Volume Booster para YouTube"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="32dp"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:text="Volume Boost"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#6200EE"
+        android:layout_marginBottom="8dp"/>
+
+    <com.google.android.material.chip.Chip
+        android:id="@+id/chipStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Inactivo"
+        android:clickable="false"
+        android:focusable="false"
+        android:layout_marginBottom="40dp"/>
 
     <TextView
         android:id="@+id/tvGain"
-        android:text="+10 dB"
-        android:textSize="36sp"
-        android:layout_marginBottom="16dp"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:text="+10 dB"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:textColor="#6200EE"
+        android:layout_marginBottom="8dp"/>
 
-    <SeekBar
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Amplificación"
+        android:textSize="14sp"
+        android:textColor="#757575"
+        android:layout_marginBottom="16dp"/>
+
+    <com.google.android.material.slider.Slider
         android:id="@+id/seekBarGain"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"/>
+        android:valueFrom="0"
+        android:valueTo="1500"
+        android:value="1000"
+        android:stepSize="100"
+        android:layout_marginBottom="8dp"/>
 
-    <Button
-        android:id="@+id/btnBoostOn"
-        android:text="Activar Boost"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"/>
+        android:orientation="horizontal">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="0 dB"
+            android:textSize="12sp"
+            android:textColor="#757575"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="+15 dB"
+            android:textSize="12sp"
+            android:textColor="#757575"
+            android:gravity="end"/>
+    </LinearLayout>
 
-    <Button
-        android:id="@+id/btnBoostOff"
-        android:text="Desactivar"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBoostToggle"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="56dp"
+        android:layout_marginTop="40dp"
+        android:text="Activar boost"
+        android:textSize="16sp"/>
 
 </LinearLayout>
