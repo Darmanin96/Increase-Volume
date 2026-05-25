@@ -7,7 +7,8 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
-import com.google.android.material.slider.Slider
+import android.provider.Settings
+import android.net.Uri
 
 class MainActivity : AppCompatActivity() {
 
@@ -21,24 +22,55 @@ class MainActivity : AppCompatActivity() {
         get() = prefs.getBoolean("active", false)
         set(value) = prefs.edit().putBoolean("active", value).apply()
 
+    private val step = 100  // cada pulsación sube/baja 1 dB
+    private val minGain = 0
+    private val maxGain = 1500
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val slider     = findViewById<Slider>(R.id.seekBarGain)
         val tvGain     = findViewById<TextView>(R.id.tvGain)
         val btnToggle  = findViewById<MaterialButton>(R.id.btnBoostToggle)
         val chipStatus = findViewById<Chip>(R.id.chipStatus)
+        val btnPlus    = findViewById<MaterialButton>(R.id.btnIncrease)
+        val btnMinus   = findViewById<MaterialButton>(R.id.btnDecrease)
 
-        // Slider trabaja con Float, no Int
-        slider.value = currentGain.toFloat()
         tvGain.text = formatGain(currentGain)
 
-        slider.addOnChangeListener { _, value, _ ->
-            currentGain = value.toInt()
-            tvGain.text = formatGain(currentGain)
-            if (isBoostActive) {
-                sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
+        btnPlus.setOnClickListener {
+            if (currentGain < maxGain) {
+                currentGain += step
+                tvGain.text = formatGain(currentGain)
+                if (isBoostActive) {
+                    sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
+                    // Actualizar burbuja
+                    val bubbleIntent = Intent(this, BubbleService::class.java)
+                    bubbleIntent.putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
+                    startService(bubbleIntent)
+                }
+            }
+        }
+
+        if (!Settings.canDrawOverlays(this)) {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:$packageName")
+            )
+            startActivity(intent)
+        }
+
+        btnMinus.setOnClickListener {
+            if (currentGain > minGain) {
+                currentGain -= step
+                tvGain.text = formatGain(currentGain)
+                if (isBoostActive) {
+                    sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
+                    // Actualizar burbuja
+                    val bubbleIntent = Intent(this, BubbleService::class.java)
+                    bubbleIntent.putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
+                    startService(bubbleIntent)
+                }
             }
         }
 
@@ -53,6 +85,9 @@ class MainActivity : AppCompatActivity() {
     private fun startBoost() {
         sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
         isBoostActive = true
+        val bubbleIntent = Intent(this, BubbleService::class.java)
+        bubbleIntent.putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
+        startService(bubbleIntent)
     }
 
     private fun stopBoost() {
@@ -60,6 +95,7 @@ class MainActivity : AppCompatActivity() {
         intent.action = VolumeBoosterService.ACTION_BOOST_OFF
         startService(intent)
         isBoostActive = false
+        stopService(Intent(this, BubbleService::class.java))
     }
 
     private fun sendBoostCommand(action: String, gain: Int) {
