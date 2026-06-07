@@ -1,93 +1,230 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="32dp"
-    android:background="#F5F5F5">
+    android:background="#0B1326">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Volume Boost"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="#6200EE"
-        android:layout_marginBottom="8dp"/>
-
-    <com.google.android.material.chip.Chip
-        android:id="@+id/chipStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Inactivo"
-        android:clickable="false"
-        android:focusable="false"
-        android:layout_marginBottom="40dp"/>
-
-    <TextView
-        android:id="@+id/tvGain"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="+10 dB"
-        android:textSize="56sp"
-        android:textStyle="bold"
-        android:textColor="#6200EE"
-        android:layout_marginBottom="4dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Amplificación"
-        android:textSize="14sp"
-        android:textColor="#757575"
-        android:layout_marginBottom="32dp"/>
-
-    <!-- Botones + y - -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:layout_marginBottom="48dp">
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDecrease"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:text="−"
-            android:textSize="32sp"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            app:cornerRadius="36dp"
-            xmlns:app="http://schemas.android.com/apk/res-auto"/>
-
-        <TextView
-            android:layout_width="80dp"
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/tvStepLabel"
-            android:text="100 mB"
-            android:textSize="12sp"
-            android:textColor="#757575"
-            android:gravity="center"
-            android:layout_marginHorizontal="8dp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="32dp">
 
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SONIC BOOST"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#B8C3FF"
+                android:letterSpacing="0.1"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Inactivo"
+                android:clickable="false"
+                android:focusable="false"
+                android:textColor="#FFFFFF"/>
+
+        </LinearLayout>
+
+        <!-- Dial central -->
+        <FrameLayout
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="32dp">
+
+            <!-- Círculo exterior -->
+            <View
+                android:layout_width="260dp"
+                android:layout_height="260dp"
+                android:background="@drawable/circle_outer"/>
+
+            <!-- Círculo interior (knob) -->
+            <LinearLayout
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_inner"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VOLUMEN"
+                    android:textSize="11sp"
+                    android:textColor="#B8C3FF"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/tvGain"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+10"
+                    android:textSize="52sp"
+                    android:textStyle="bold"
+                    android:textColor="#DAE2FD"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="dB"
+                    android:textSize="16sp"
+                    android:textColor="#B8C3FF"/>
+
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Botones + y - -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDecrease"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:text="−"
+                android:textSize="32sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="36dp"
+                app:strokeColor="#B8C3FF"
+                android:textColor="#B8C3FF"/>
+
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="1 dB / paso"
+                android:textSize="11sp"
+                android:textColor="#8E90A2"
+                android:gravity="center"
+                android:layout_marginHorizontal="12dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnIncrease"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:text="+"
+                android:textSize="32sp"
+                app:cornerRadius="36dp"
+                app:backgroundTint="#2E5BFF"
+                android:textColor="#FFFFFF"/>
+
+        </LinearLayout>
+
+        <!-- Cards Bass Boost y Estado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <!-- Card izquierda: info dB -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                app:cardBackgroundColor="#131B2E"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="GANANCIA"
+                        android:textSize="10sp"
+                        android:textColor="#8E90A2"
+                        android:letterSpacing="0.1"/>
+
+                    <TextView
+                        android:id="@+id/tvGainRaw"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1000 mB"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#DAE2FD"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Card derecha: vol sistema -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                app:cardBackgroundColor="#131B2E"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="VOL. SISTEMA"
+                        android:textSize="10sp"
+                        android:textColor="#8E90A2"
+                        android:letterSpacing="0.1"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Máximo"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#DAE2FD"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+        <!-- Botón principal -->
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnIncrease"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:text="+"
-            android:textSize="32sp"
-            app:cornerRadius="36dp"
-            xmlns:app="http://schemas.android.com/apk/res-auto"/>
+            android:id="@+id/btnBoostToggle"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Activar boost"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            app:backgroundTint="#2E5BFF"
+            app:cornerRadius="16dp"/>
 
     </LinearLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnBoostToggle"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Activar boost"
-        android:textSize="16sp"/>
-
-</LinearLayout>
+</ScrollView>

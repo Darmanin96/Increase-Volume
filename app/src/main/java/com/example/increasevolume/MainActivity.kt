@@ -1,14 +1,14 @@
 package com.example.increasevolume
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
-import android.provider.Settings
-import android.net.Uri
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,7 +22,7 @@ class MainActivity : AppCompatActivity() {
         get() = prefs.getBoolean("active", false)
         set(value) = prefs.edit().putBoolean("active", value).apply()
 
-    private val step = 100  // cada pulsación sube/baja 1 dB
+    private val step = 100
     private val minGain = 0
     private val maxGain = 1500
 
@@ -31,45 +31,48 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val tvGain     = findViewById<TextView>(R.id.tvGain)
+        val tvGainRaw  = findViewById<TextView>(R.id.tvGainRaw)
         val btnToggle  = findViewById<MaterialButton>(R.id.btnBoostToggle)
         val chipStatus = findViewById<Chip>(R.id.chipStatus)
         val btnPlus    = findViewById<MaterialButton>(R.id.btnIncrease)
         val btnMinus   = findViewById<MaterialButton>(R.id.btnDecrease)
 
+        // Pedir permiso de overlay al abrir la app
+        if (!Settings.canDrawOverlays(this)) {
+            startActivity(
+                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:$packageName"))
+            )
+        }
+
+        // Estado inicial
         tvGain.text = formatGain(currentGain)
+        tvGainRaw.text = "$currentGain mB"
 
         btnPlus.setOnClickListener {
             if (currentGain < maxGain) {
                 currentGain += step
                 tvGain.text = formatGain(currentGain)
+                tvGainRaw.text = "$currentGain mB"
                 if (isBoostActive) {
                     sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
-                    // Actualizar burbuja
-                    val bubbleIntent = Intent(this, BubbleService::class.java)
-                    bubbleIntent.putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
-                    startService(bubbleIntent)
+                    startService(Intent(this, BubbleService::class.java).apply {
+                        putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
+                    })
                 }
             }
-        }
-
-        if (!Settings.canDrawOverlays(this)) {
-            val intent = Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:$packageName")
-            )
-            startActivity(intent)
         }
 
         btnMinus.setOnClickListener {
             if (currentGain > minGain) {
                 currentGain -= step
                 tvGain.text = formatGain(currentGain)
+                tvGainRaw.text = "$currentGain mB"
                 if (isBoostActive) {
                     sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
-                    // Actualizar burbuja
-                    val bubbleIntent = Intent(this, BubbleService::class.java)
-                    bubbleIntent.putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
-                    startService(bubbleIntent)
+                    startService(Intent(this, BubbleService::class.java).apply {
+                        putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
+                    })
                 }
             }
         }
@@ -85,9 +88,9 @@ class MainActivity : AppCompatActivity() {
     private fun startBoost() {
         sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
         isBoostActive = true
-        val bubbleIntent = Intent(this, BubbleService::class.java)
-        bubbleIntent.putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
-        startService(bubbleIntent)
+        startService(Intent(this, BubbleService::class.java).apply {
+            putExtra(VolumeBoosterService.EXTRA_GAIN, currentGain)
+        })
     }
 
     private fun stopBoost() {
