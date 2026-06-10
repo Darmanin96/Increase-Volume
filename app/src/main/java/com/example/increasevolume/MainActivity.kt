@@ -36,6 +36,11 @@ class MainActivity : AppCompatActivity() {
         val chipStatus = findViewById<Chip>(R.id.chipStatus)
         val btnPlus    = findViewById<MaterialButton>(R.id.btnIncrease)
         val btnMinus   = findViewById<MaterialButton>(R.id.btnDecrease)
+        val btnVolMin = findViewById<TextView>(R.id.btnVolMin)
+        val btnVolMid = findViewById<TextView>(R.id.btnVolMid)
+        val btnVolMax = findViewById<TextView>(R.id.btnVolMax)
+
+
 
         // Pedir permiso de overlay al abrir la app
         if (!Settings.canDrawOverlays(this)) {
@@ -48,12 +53,14 @@ class MainActivity : AppCompatActivity() {
         // Estado inicial
         tvGain.text = formatGain(currentGain)
         tvGainRaw.text = "$currentGain mB"
+        updateVolButtons(currentGain)
 
         btnPlus.setOnClickListener {
             if (currentGain < maxGain) {
                 currentGain += step
                 tvGain.text = formatGain(currentGain)
                 tvGainRaw.text = "$currentGain mB"
+                updateVolButtons(currentGain)
                 if (isBoostActive) {
                     sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
                     startService(Intent(this, BubbleService::class.java).apply {
@@ -68,6 +75,7 @@ class MainActivity : AppCompatActivity() {
                 currentGain -= step
                 tvGain.text = formatGain(currentGain)
                 tvGainRaw.text = "$currentGain mB"
+                updateVolButtons(currentGain)
                 if (isBoostActive) {
                     sendBoostCommand(VolumeBoosterService.ACTION_BOOST_ON, currentGain)
                     startService(Intent(this, BubbleService::class.java).apply {
@@ -83,6 +91,40 @@ class MainActivity : AppCompatActivity() {
         }
 
         updateUI(btnToggle, chipStatus)
+    }
+
+
+    private fun updateVolButtons(gainMb: Int) {
+        val btnVolMin = findViewById<TextView>(R.id.btnVolMin)
+        val btnVolMid = findViewById<TextView>(R.id.btnVolMid)
+        val btnVolMax = findViewById<TextView>(R.id.btnVolMax)
+
+        // 0–500 mB = Mínimo, 600–1000 mB = Intermedio, 1100–1500 mB = Máximo
+        val selected = when {
+            gainMb <= 500  -> "MIN"
+            gainMb <= 1000 -> "MID"
+            else           -> "MAX"
+        }
+
+        listOf(btnVolMin, btnVolMid, btnVolMax).forEach {
+            it.setBackgroundResource(R.drawable.vol_btn_bg)
+            it.setTextColor(getColor(android.R.color.darker_gray))
+        }
+
+        when (selected) {
+            "MIN" -> {
+                btnVolMin.setBackgroundResource(R.drawable.vol_btn_selected_bg)
+                btnVolMin.setTextColor(getColor(R.color.white))
+            }
+            "MID" -> {
+                btnVolMid.setBackgroundResource(R.drawable.vol_btn_selected_bg)
+                btnVolMid.setTextColor(getColor(R.color.white))
+            }
+            "MAX" -> {
+                btnVolMax.setBackgroundResource(R.drawable.vol_btn_selected_bg)
+                btnVolMax.setTextColor(getColor(R.color.white))
+            }
+        }
     }
 
     private fun startBoost() {

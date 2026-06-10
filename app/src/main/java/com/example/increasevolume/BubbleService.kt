@@ -77,7 +77,7 @@ class BubbleService : Service() {
     fun updateGain(gain: Int) {
         if (::bubbleView.isInitialized) {
             val db = gain / 100
-            bubbleView.findViewById<TextView>(R.id.tvBubbleGain).text = "+${db}dB"
+            bubbleView.findViewById<TextView>(R.id.tvBubbleGain).text = "+$db"
         }
     }
 
